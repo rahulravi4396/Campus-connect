@@ -49,7 +49,8 @@ class AppTestCase(unittest.TestCase):
         app.supabase = SupabaseMock([])
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"No users found.", response.data)
+        self.assertIn(b"No users found in the Supabase", response.data)
+        self.assertIn(b"Table Editor", response.data)
 
     def test_missing_email_is_rendered_safely(self):
         app.supabase = SupabaseMock([{"email": "<script>alert(1)</script>"}])

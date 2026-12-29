@@ -54,7 +54,11 @@ def index():
     if user_items:
         content = "<ul>" + "".join(user_items) + "</ul>"
     else:
-        content = '<p class="empty">No users found.</p>'
+        content = (
+            '<p class="empty">No users found in the Supabase <code>Users</code> table.</p>'
+            '<p class="empty">Add a row in Supabase Table Editor or create an RLS select '
+            "policy before viewing users here.</p>"
+        )
 
     return render_page(content)
 
